@@ -6,14 +6,15 @@ import helmet from "helmet";
 import morgan from "morgan";
 
 import { env } from "./config/env.js";
-import { errorHandler } from "./middleware/error-handler.js";
+import { getStorageMode } from "./lib/user-store.js";
 import { requireAdmin, requireAuth } from "./middleware/auth.js";
+import { errorHandler } from "./middleware/error-handler.js";
 import adminRoutes from "./routes/admin.routes.js";
 import authRoutes from "./routes/auth.routes.js";
-import carsRoutes from "./routes/cars.routes.js";
-import documentsRoutes from "./routes/documents.routes.js";
+import categoriesRoutes from "./routes/categories.routes.js";
+import eventsRoutes from "./routes/events.routes.js";
+import favoritesRoutes from "./routes/favorites.routes.js";
 import reservationsRoutes from "./routes/reservations.routes.js";
-import usersRoutes from "./routes/users.routes.js";
 
 export const app = express();
 
@@ -30,21 +31,21 @@ app.use(morgan("dev"));
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 150,
+    limit: 300,
     standardHeaders: true,
     legacyHeaders: false
   })
 );
 
 app.get("/health", (_req, res) => {
-  res.json({ status: "ok" });
+  res.json({ status: "ok", storage: getStorageMode() });
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api/cars", carsRoutes);
+app.use("/api/events", eventsRoutes);
+app.use("/api/categories", categoriesRoutes);
 app.use("/api/reservations", requireAuth, reservationsRoutes);
-app.use("/api/users", requireAuth, requireAdmin, usersRoutes);
+app.use("/api/favorites", requireAuth, favoritesRoutes);
 app.use("/api/admin", requireAuth, requireAdmin, adminRoutes);
-app.use("/api/documents", requireAuth, documentsRoutes);
 
 app.use(errorHandler);

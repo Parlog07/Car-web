@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
-import { SiteShell } from "@/components/site-shell";
+import { AppChrome } from "@/components/app-chrome";
 
 export const metadata: Metadata = {
   title: "Premier Rentals Morocco",
@@ -16,9 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        <SiteShell>{children}</SiteShell>
-      </body>
+      <body><AppChrome>{children}</AppChrome></body>
     </html>
   );
 }

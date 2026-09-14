@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
+import { UserStatus } from "@prisma/client";
 
 import { users } from "../data/mock-data.js";
 
@@ -12,7 +13,7 @@ router.get("/", (_req, res) => {
 });
 
 router.patch("/:id/status", (req, res) => {
-  const payload = z.object({ status: z.enum(["active", "suspended", "banned"]) }).parse(req.body);
+  const payload = z.object({ status: z.nativeEnum(UserStatus) }).parse(req.body);
 
   res.json({
     id: req.params.id,

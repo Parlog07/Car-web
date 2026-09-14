@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: ["./src/**/*.{ts,tsx}"],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
@@ -15,7 +15,7 @@ const config: Config = {
         muted: "#9ca3af"
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(212,255,63,0.15), 0 18px 80px rgba(212,255,63,0.12)",// glow (0mx 1px 9px 8px 30 rgba(48 , 215 , 63 , 12))
+        glow: "0 0 0 1px rgba(212,255,63,0.15), 0 18px 80px rgba(212,255,63,0.12)",
         panel: "0 18px 48px rgba(0, 0, 0, 0.35)"
       },
       backgroundImage: {

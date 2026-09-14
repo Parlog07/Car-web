@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "node ../../node_modules/tsx/dist/cli.mjs watch src/server.ts",
     "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
-    "lint": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+    "lint": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "db:seed": "node ../../node_modules/tsx/dist/cli.mjs prisma/seed.ts"
+  },
+  "prisma": {
+    "seed": "node ../../node_modules/tsx/dist/cli.mjs prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.8.2",

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 
+import { requireAdmin, requireAuth } from "../middleware/auth.js";
 import { cars } from "../data/mock-data.js";
 
 const router = Router();
@@ -23,7 +24,7 @@ router.get("/:id", (req, res) => {
   return res.json(car);
 });
 
-router.post("/", (req, res) => {
+router.post("/", requireAuth, requireAdmin, (req, res) => {
   const payload = z
     .object({
       brand: z.string(),
@@ -40,7 +41,9 @@ router.post("/", (req, res) => {
       features: z.array(z.string()).optional(),
       insuranceDetails: z.string().optional(),
       depositAmount: z.number().optional(),
-      status: z.enum(["available", "reserved", "maintenance"])
+      status: z.enum(["available", "reserved", "maintenance"]),
+      thumbnailUrl: z.string().url().optional(),
+      imageUrls: z.array(z.string().url()).optional()
     })
     .parse(req.body);
 

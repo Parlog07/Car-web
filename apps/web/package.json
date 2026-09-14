@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "clean": "rm -rf .next",
     "dev": "node ../../node_modules/next/dist/bin/next dev",
+    "dev:reset": "rm -rf .next && node ../../node_modules/next/dist/bin/next dev",
     "build": "node ../../node_modules/next/dist/bin/next build",
     "lint": "node ../../node_modules/eslint/bin/eslint.js src --ext .ts,.tsx"
   },
